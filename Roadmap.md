@@ -9,41 +9,6 @@
 - Regression substitution: Use a regression method to replace missing values with regressed values.
 - Classification based substitution for categorical variables
 
-###Data Smoothing
-- Moving average
-- Weighted moving average
-
-###Data Normalization
-Data normalization re-scales numerical values to a specified range. Popular data normalization methods include:
-- Min-Max Normalization: Linearly transform the data to a range, say between 0 and 1, where the min value is scaled to 0 and max value to 1.
-- Z-score Normalization: Scale data based on mean and standard deviation: divide the difference between the data and the mean by the standard deviation.
-- Decimal scaling: Scale the data by moving the decimal point of the attribute value.
-
-###Data Transformation
-- Merge columns
-- Split columns
-- De-duplication of rows
-
-## Pending Features
-
-###Data Transformation
-- Append rows
-- Append columns
-
-###Blending different data sources
-- Setup canonical taxonomy
-- Matching tables/rules to match taxonomy elements to the individual datasets
-
-###Outlier Detection
-- Simple Box plot/IQR based outlier detection
-    - 3 IQR - Extreme outliers
-    - 1.5 IQR - Normal outliers
-- Remove outlier rows
-
-###Data Quality Analyzers
-####Schema validation
-In many use cases, large amounts of data comes from third-party providers and that data isn’t always 100% reliable. The first line of defense are schemas that allow us to validate if the data provider is sending us the data in the right format—that is, the right number of columns and the data types that go into those columns
-
 ####Type Analyzer
 - Automatically infer data types from datasets
     - Integer
@@ -66,6 +31,47 @@ In many use cases, large amounts of data comes from third-party providers and th
         - Mobile
     - SSN
     - Name
+
+###Data Smoothing
+- Moving average
+- Weighted moving average
+
+###Data Normalization
+Data normalization re-scales numerical values to a specified range. Popular data normalization methods include:
+- Min-Max Normalization: Linearly transform the data to a range, say between 0 and 1, where the min value is scaled to 0 and max value to 1.
+- Z-score Normalization: Scale data based on mean and standard deviation: divide the difference between the data and the mean by the standard deviation.
+- Decimal scaling: Scale the data by moving the decimal point of the attribute value.
+
+###Data Transformation
+- Merge columns
+- Split columns
+- De-duplication of rows
+
+## Pending Features
+
+###Data Transformation
+- Append rows
+- Append columns
+- Derive new column from two or more other columns
+
+###Formula Builder for transformations
+- Date Functions
+- String Functions
+
+###Blending different data sources
+- Setup canonical taxonomy
+- Matching tables/rules to match taxonomy elements to the individual datasets
+
+###Outlier Detection
+- Simple Box plot/IQR based outlier detection
+    - 3 IQR - Extreme outliers
+    - 1.5 IQR - Normal outliers
+- Remove outlier rows
+
+###Data Quality Analyzers
+####Schema validation
+In many use cases, large amounts of data comes from third-party providers and that data isn’t always 100% reliable. The first line of defense are schemas that allow us to validate if the data provider is sending us the data in the right format—that is, the right number of columns and the data types that go into those columns
+
 
 ####Boolean Analyzer
 - For a single boolean column it is quite simple: It will show the distribution of true/false (and optionally null) values in a column. For several columns it will also show the value combinations and the frequencies of the combinations. The combination matrix makes the Boolean analyzer a handy analyzer for use with combinations of matching transformers and other transformers that yield boolean values.
@@ -95,7 +101,7 @@ In many use cases, large amounts of data comes from third-party providers and th
 ####Referential integrity analyzer
 - With the 'Referential integrity' analyzer you can check that key relationships between records are intact. The analyzer will work with relationships within a single table, between tables and even between tables of different datastores.
 - Configuration
-    - Cache lookups - Whether or not the analyzer should speed up referential integrity checking by caching previous lookup results. Whether or not this will gain performance ultimately depends on the amount of repetition in the keys to be checked. If all foreign key values are more or less unique, it should definitely be turned off. But if there is a fair amount of duplication in the foreign keys (e.g. orderlines referring to the same products or customers), then it makes the lookups faster.
+    - Cache lookups - Whether or not the analyzer should speed up referential integrity checking by caching previous lookup results. Whether or not this will gain performance ultimately depends on the amount of repetition in the keys to be checked. If all foreign key values are more or less unique, it should definitely be turned off. But if there is a fair amount of duplication in the foreign keys (e.g. order lines referring to the same products or customers), then it makes the lookups faster.
     - Ignore null values - Defines whether or not "null" values should be ignored or if they should be considered as an integrity issue. When ignored, all records with null foreign key values will simply be discarded by the analyzer.
 
 ####String analyzer
