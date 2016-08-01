@@ -53,6 +53,7 @@ Data normalization re-scales numerical values to a specified range. Popular data
 - Append rows
 - Append columns
 - Derive new column from two or more other columns
+  - Extract values from a columns and populate a new column with it
 
 ###Formula Builder for transformations
 - Date Functions
@@ -71,7 +72,6 @@ Data normalization re-scales numerical values to a specified range. Popular data
 ###Data Quality Analyzers
 ####Schema validation
 In many use cases, large amounts of data comes from third-party providers and that data isn’t always 100% reliable. The first line of defense are schemas that allow us to validate if the data provider is sending us the data in the right format—that is, the right number of columns and the data types that go into those columns
-
 
 ####Boolean Analyzer
 - For a single boolean column it is quite simple: It will show the distribution of true/false (and optionally null) values in a column. For several columns it will also show the value combinations and the frequencies of the combinations. The combination matrix makes the Boolean analyzer a handy analyzer for use with combinations of matching transformers and other transformers that yield boolean values.
